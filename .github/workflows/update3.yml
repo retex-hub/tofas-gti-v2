@@ -1,0 +1,28 @@
+name: Source 3
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [update3.js, .github/workflows/update3.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: source-3
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: node update3.js
+      - run: bash save.sh streams3

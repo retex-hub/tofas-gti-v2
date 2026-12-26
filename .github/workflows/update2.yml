@@ -1,0 +1,25 @@
+name: Source 2 (paused)
+
+# taraftariumizle.org has been offline since 11 December 2026. The saved links in streams2 stay published.
+# Put a working address in update2.js, run this by hand, then add a schedule like the other sources have.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: source-2
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: node update2.js
+      - run: bash save.sh streams2
